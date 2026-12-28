@@ -17,3 +17,15 @@ CREATE TABLE events (
     product_id INTEGER REFERENCES products(product_id),
     event_time TIMESTAMP
 );
+CREATE TABLE orders (
+    order_id INTEGER PRIMARY KEY,
+    user_id INTEGER REFERENCES users(user_id),
+    order_time TIMESTAMP
+);
+CREATE TABLE order_items (
+    order_id INTEGER REFERENCES orders(order_id),
+    product_id INTEGER REFERENCES products(product_id),
+    quantity INT,
+    price DECIMAL(10, 2),
+    PRIMARY KEY (order_id, product_id)
+);
